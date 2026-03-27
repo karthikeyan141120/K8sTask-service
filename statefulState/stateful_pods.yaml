@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: webapp
+spec:
+  selector:
+    matchLabels:
+      app: nginxapp
+  serviceName: "nginx"
+  replicas: 2 
+  minReadySeconds: 10
+  template:
+    metadata:
+      labels:
+        app: nginxapp
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: nginxapp
+        image: ubuntu:latest

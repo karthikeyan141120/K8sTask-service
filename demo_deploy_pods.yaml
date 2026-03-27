@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment-kar
+  labels:
+    app: nginx-demo-kar
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-demo-kar
+  template:
+    metadata:
+      labels:
+        app: nginx-demo-kar
+        tier: frontend
+        owner: karthi
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
